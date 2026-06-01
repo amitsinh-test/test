@@ -1,0 +1,23 @@
+jobs:
+  job_id:
+    runs-on: ubuntu-latest
+    # Add 'permissions' to allow the action to request an OIDC token
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+    steps:
+      - uses: 'actions/checkout@v4'
+
+      - id: 'auth'
+        name: 'Authenticate to Google Cloud'
+        uses: 'google-github-actions/auth@v3'
+        with:
+          service_account: 'bug-517799943@f1-staging-env.iam.gserviceaccount.com'
+          workload_identity_provider: 'projects/623111100246/locations/global/workloadIdentityPools/github-pool01/providers/github-auth'
+
+      # Example: Use the authenticated session to run gcloud commands
+      - name: 'Set up Cloud SDK'
+        uses: 'google-github-actions/setup-gcloud@v2'
+
+      - name: 'Use gcloud CLI'
+        run: 'gcloud auth list'
